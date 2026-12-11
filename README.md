@@ -146,7 +146,7 @@ When deploying to a hosting platform (Vercel, Railway, VPS, etc.), configure `CO
 ---
 ## Live Demo & Quick Test
 
-- **Live App:** [https://vercel.app](https://vercel.app)
+- **Live App:** [https://SOLMemeWatch.vercel.app/](https://solmemewatch.vercel.app/)
 
 
 ## Data Attribution & Disclaimer
