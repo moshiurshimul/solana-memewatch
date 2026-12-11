@@ -1,0 +1,366 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-inset: var(--surface-inset);
+  --color-status-stable: var(--status-stable);
+  --color-status-caution: var(--status-caution);
+  --color-status-risk: var(--status-risk);
+  --color-status-high-risk: var(--status-high-risk);
+  --color-status-high-risk-amber: var(--status-high-risk-amber);
+  --color-status-dead: var(--status-dead);
+  --color-beam-teal: var(--beam-teal);
+  --color-beam-mint: var(--beam-mint);
+  --color-solana: var(--solana);
+  --color-monitoring-info: var(--monitoring-info);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+  --background: oklch(0.972 0.005 85);
+  --foreground: oklch(0.205 0.018 255);
+  --card: oklch(0.998 0.002 85);
+  --card-foreground: oklch(0.205 0.018 255);
+  --surface-elevated: oklch(0.938 0.008 250);
+  --surface-inset: oklch(0.954 0.006 85);
+  --popover: oklch(0.998 0.002 85);
+  --popover-foreground: oklch(0.205 0.018 255);
+  --primary: oklch(0.5 0.115 178);
+  --primary-foreground: oklch(0.99 0.003 85);
+  --secondary: oklch(0.94 0.008 250);
+  --secondary-foreground: oklch(0.24 0.018 255);
+  --muted: oklch(0.945 0.007 85);
+  --muted-foreground: oklch(0.47 0.015 255);
+  --accent: oklch(0.935 0.01 250);
+  --accent-foreground: oklch(0.205 0.018 255);
+  --destructive: oklch(0.55 0.165 25);
+  --destructive-foreground: oklch(0.99 0.003 85);
+  --border: oklch(0.875 0.009 255);
+  --input: oklch(0.89 0.009 255);
+  --ring: oklch(0.52 0.115 178);
+  --chart-1: oklch(0.52 0.125 162);
+  --chart-2: oklch(0.6 0.135 80);
+  --chart-3: oklch(0.58 0.155 48);
+  --chart-4: oklch(0.55 0.165 25);
+  --chart-5: oklch(0.5 0.014 255);
+  --status-stable: oklch(0.5 0.125 160);
+  --status-caution: oklch(0.59 0.138 78);
+  --status-risk: oklch(0.57 0.155 48);
+  --status-high-risk: oklch(0.54 0.165 24);
+  --status-high-risk-amber: oklch(0.63 0.14 66);
+  --status-dead: oklch(0.46 0.013 255);
+  --beam-teal: oklch(0.54 0.125 184);
+  --beam-mint: oklch(0.62 0.12 162);
+  --solana: oklch(0.51 0.21 300);
+  --monitoring-info: oklch(0.49 0.16 250);
+}
+
+.dark {
+  color-scheme: dark;
+  --radius: 1rem;
+  --background: oklch(0.168 0.013 255);
+  --foreground: oklch(0.95 0.007 82);
+  --card: oklch(0.214 0.014 255);
+  --card-foreground: oklch(0.95 0.007 82);
+  --surface-elevated: oklch(0.242 0.015 255);
+  --surface-inset: oklch(0.186 0.013 255);
+  --popover: oklch(0.22 0.014 255);
+  --popover-foreground: oklch(0.95 0.007 82);
+  --primary: oklch(0.75 0.115 178);
+  --primary-foreground: oklch(0.16 0.018 250);
+  --secondary: oklch(0.26 0.014 255);
+  --secondary-foreground: oklch(0.92 0.008 82);
+  --muted: oklch(0.25 0.013 255);
+  --muted-foreground: oklch(0.7 0.013 78);
+  --accent: oklch(0.27 0.018 250);
+  --accent-foreground: oklch(0.95 0.007 82);
+  --destructive: oklch(0.67 0.145 25);
+  --destructive-foreground: oklch(0.96 0.006 82);
+  --border: oklch(0.31 0.013 255);
+  --input: oklch(0.28 0.014 255);
+  --ring: oklch(0.72 0.11 178);
+  --chart-1: oklch(0.73 0.105 162);
+  --chart-2: oklch(0.77 0.115 80);
+  --chart-3: oklch(0.71 0.135 48);
+  --chart-4: oklch(0.67 0.145 25);
+  --chart-5: oklch(0.6 0.012 255);
+  --status-stable: oklch(0.73 0.105 160);
+  --status-caution: oklch(0.78 0.115 82);
+  --status-risk: oklch(0.72 0.135 50);
+  --status-high-risk: oklch(0.68 0.145 24);
+  --status-high-risk-amber: oklch(0.76 0.125 66);
+  --status-dead: oklch(0.7 0.012 255);
+  --beam-teal: oklch(0.72 0.115 186);
+  --beam-mint: oklch(0.81 0.105 162);
+  --solana: oklch(0.77 0.15 300);
+  --monitoring-info: oklch(0.75 0.13 250);
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --risk-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes spin-risk-glow {
+  to {
+    --risk-angle: 360deg;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes footer-beam-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wallet input pill with traveling teal-and-mint light beam on focus or scanning */
+.wallet-beam-shell {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.5px;
+  background: var(--border);
+  transition:
+    box-shadow 260ms ease,
+    background 260ms ease;
+}
+
+@media (min-width: 640px) {
+  .wallet-beam-shell {
+    border-radius: 9999px;
+  }
+}
+
+.wallet-beam-shell:focus-within,
+.wallet-beam-shell[data-scanning="true"] {
+  background: conic-gradient(
+    from var(--beam-angle),
+    color-mix(in oklab, var(--border) 60%, transparent) 0deg,
+    color-mix(in oklab, var(--beam-teal) 85%, transparent) 55deg,
+    color-mix(in oklab, var(--beam-mint) 95%, transparent) 95deg,
+    color-mix(in oklab, var(--beam-teal) 45%, transparent) 135deg,
+    color-mix(in oklab, var(--border) 60%, transparent) 190deg,
+    color-mix(in oklab, var(--border) 60%, transparent) 360deg
+  );
+  animation: spin-beam 3.8s linear infinite;
+  box-shadow: 0 0 28px -10px color-mix(in oklab, var(--beam-teal) 45%, transparent);
+}
+
+.wallet-beam-shell[data-scanning="true"] {
+  animation-duration: 1.8s;
+}
+
+/* Dashboard summary widgets with calm traveling border highlight */
+.widget-beam-shell {
+  position: relative;
+  border-radius: 1.0625rem;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    color-mix(in oklab, var(--border) 72%, transparent) 0deg,
+    color-mix(in oklab, var(--beam-teal) 72%, transparent) 50deg,
+    color-mix(in oklab, var(--beam-mint) 86%, transparent) 92deg,
+    color-mix(in oklab, var(--beam-teal) 36%, transparent) 140deg,
+    color-mix(in oklab, var(--border) 72%, transparent) 205deg,
+    color-mix(in oklab, var(--border) 72%, transparent) 360deg
+  );
+  animation: spin-beam 8s linear infinite;
+  box-shadow: 0 8px 24px -16px color-mix(in oklab, var(--beam-teal) 30%, transparent);
+}
+
+.widget-beam-shell[data-tone="risk"] {
+  background: conic-gradient(
+    from var(--risk-angle),
+    color-mix(in oklab, var(--status-risk) 28%, transparent) 0deg,
+    color-mix(in oklab, var(--status-high-risk) 84%, transparent) 65deg,
+    color-mix(in oklab, var(--status-high-risk-amber) 82%, transparent) 125deg,
+    color-mix(in oklab, var(--status-risk) 26%, transparent) 200deg,
+    color-mix(in oklab, var(--status-risk) 28%, transparent) 360deg
+  );
+  animation: spin-risk-glow 7s linear infinite;
+  box-shadow: 0 10px 26px -14px color-mix(in oklab, var(--status-high-risk) 34%, transparent);
+}
+
+/* Dead Tokens widget: still, gray border with no traveling highlight */
+.widget-beam-shell[data-tone="dead"] {
+  background: color-mix(in oklab, var(--status-dead) 45%, transparent);
+  animation: none;
+  box-shadow: none;
+}
+
+.calm-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--surface-inset) 20%,
+    color-mix(in oklab, var(--surface-elevated) 92%, var(--beam-teal) 8%) 50%,
+    var(--surface-inset) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.8s ease-in-out infinite;
+}
+
+/* Glowing teal-to-mint fading footer border with drifting light and soft under-glow */
+.footer-beam {
+  position: relative;
+  width: 100%;
+  height: 1.5px;
+}
+
+.footer-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--border) 35%, transparent) 0%,
+    color-mix(in oklab, var(--beam-teal) 45%, transparent) 22%,
+    color-mix(in oklab, var(--beam-mint) 92%, transparent) 50%,
+    color-mix(in oklab, var(--beam-teal) 45%, transparent) 78%,
+    color-mix(in oklab, var(--border) 35%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: footer-beam-drift 9s linear infinite;
+  mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+.footer-beam::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  top: 1px;
+  height: 28px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 58% 100% at 50% 0%,
+    color-mix(in oklab, var(--beam-teal) 26%, transparent),
+    color-mix(in oklab, var(--beam-mint) 11%, transparent) 46%,
+    transparent 80%
+  );
+  filter: blur(10px);
+}
+
+:root:not(.dark) .footer-beam::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--border) 45%, transparent) 0%,
+    color-mix(in oklab, var(--beam-teal) 32%, transparent) 24%,
+    color-mix(in oklab, var(--beam-mint) 68%, transparent) 50%,
+    color-mix(in oklab, var(--beam-teal) 32%, transparent) 76%,
+    color-mix(in oklab, var(--border) 45%, transparent) 100%
+  );
+  background-size: 200% 100%;
+}
+
+:root:not(.dark) .footer-beam::after {
+  background: radial-gradient(
+    ellipse 55% 100% at 50% 0%,
+    color-mix(in oklab, var(--beam-teal) 14%, transparent),
+    transparent 75%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet-beam-shell:focus-within,
+  .wallet-beam-shell[data-scanning="true"],
+  .widget-beam-shell,
+  .widget-beam-shell[data-tone="risk"],
+  .calm-shimmer,
+  .footer-beam::before {
+    animation: none;
+  }
+}
