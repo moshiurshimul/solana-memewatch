@@ -11,6 +11,7 @@ import {
   SITE_TAGLINE,
   getSiteUrl,
 } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 const siteUrl = getSiteUrl();
 
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <AppFooter />
           </div>
         </PortfolioProvider>
+        <Analytics />
       </body>
     </html>
   );
