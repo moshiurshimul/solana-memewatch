@@ -1,7 +1,8 @@
-# Solana MemeWatch
-
-**Your Solana portfolio. Monitored beyond the buy.**
-
+<div align="center">
+  <h1>Solana MemeWatch</h1>
+  <p><strong>Your Solana portfolio. Monitored beyond the buy.</strong></p>
+</div>
+---
 Solana MemeWatch is a read-only, post-buy portfolio monitoring web app for Solana meme coins. Paste any public Solana wallet address to inspect liquidity shifts, 1-hour order flow, net holder flow, and plain-English risk alerts—with no wallet connection, no transaction signing, no chart overload, and no buy/sell advice.
 
 ---
