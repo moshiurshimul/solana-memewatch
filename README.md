@@ -24,6 +24,29 @@ Solana MemeWatch is a read-only, post-buy portfolio monitoring web app for Solan
 
 ---
 
+## How CoinGecko API is used
+
+Solana MemeWatch uses the **CoinGecko Pro Onchain API** strictly server-side through a Next.js Route Handler (`/api/portfolio`), keeping `COINGECKO_API_KEY` completely hidden from the browser and caching wallet scans for 60 seconds:
+
+- **Wallet Balances (`/onchain/wallets/{address}/balances?networks=solana`):** Fetches the user's full Solana portfolio USD value, native `SOL` price, SPL mint addresses, token balances, and `coingecko_coin_id` links.
+- **Cost Basis & PnL (`/onchain/wallets/{address}/pnl?networks=solana`):** Derives each token's **Avg. buy price** and **Return since buy** from DEX purchase history (`total_buy_usd / total_buy_token_amount` with `average_buy_price_usd` fallback).
+- **Pool Activity & Order Flow (`/onchain/networks/solana/tokens/{mint}/pools`):** Aggregates liquidity (`reserve_in_usd`), 1h/6h/24h price changes, 1h volume, 1h buy/sell counts, unique buyers/sellers (powering **Holder Flow (1h)** and the 1h order-flow bar), token icons, and DEX identifiers.
+- **1-Hour Liquidity Flow (`/onchain/networks/solana/pools/{pool}/liquidity_events`):** Reads recent `add` and `remove` LP events on supported Solana DEXes (`PumpSwap` and `Meteora DAMM v2`) to compute 1-hour net liquidity changes, falling back cleanly to 5-minute browser snapshots on other DEXes.
+- **Top-10 Holder Concentration (`/onchain/networks/solana/tokens/{mint}/top_holders`):** Calculates top-10 wallet concentration while filtering out liquidity pools, vaults, burn addresses, and program accounts.
+- **Coin Categories (`/coins/{id}`):** Cached for 24 hours per listed `coingecko_coin_id` to reliably filter out non-meme assets (L1s, DeFi protocols, stablecoins, tokenized stocks, and leveraged derivatives).
+
+---
+
+## How Solana is used
+
+Solana MemeWatch is built specifically as a **read-only, post-buy monitoring radar for Solana SPL meme-coin portfolios**—users only paste a public base58 Solana wallet address (`32–44` characters) with no wallet connection or transaction signing required:
+
+- **SPL Mint & Asset Filtering:** Uses canonical Solana mint addresses and metadata rules to separate real Solana meme coins from native/wrapped `SOL`, Solana liquid staking tokens (`mSOL`, `JitoSOL`, `JupSOL`), Solana stablecoins (`USDC`, `USDT`, `USDG`, `USDS`, `PYUSD`, `hyUSD`), tokenized stocks (`xStocks` / `PreStocks`), bridged majors (`ZEC`, `HYPE`, `cbBTC`, `WETH`, `WBTC`), and leveraged DeFi derivatives (`xZEC`), while isolating tiny `<= 1` token balances into a dedicated **Dust** tab.
+- **Solana DEX-Aware Monitoring:** Tracks activity across Solana DEX pools (`PumpSwap`, `Meteora DAMM v2`, `Raydium`, `Orca`, `Meteora DLMM`, `letsbonk.fun`, etc.), combining 1-hour liquidity changes, sell volume relative to pool depth, and 1-hour net unique buyer/seller flow (`Holder Flow (1h)`) into plain-English `Stable`, `Caution`, `Risk`, `High Risk`, and 1-hour `Dead` alerts.
+- **SOL Valuation & On-Chain Explorer Links:** Displays each holding's value in both USD and `SOL`, provides one-click copy for case-sensitive SPL mint addresses, and links directly to each token's Solana page on GeckoTerminal.
+
+---
+
 ## Pages & Routes
 
 | Route | View | Description |
@@ -34,6 +57,18 @@ Solana MemeWatch is a read-only, post-buy portfolio monitoring web app for Solan
 | `/inactive` | **Dead Tokens** | Non-dust holdings with no indexed pool or `< $2,000` liquidity and zero 1h trades |
 | `/profit` | **Gainers** | Non-dust holdings with positive 1-hour price change |
 | `/loss` | **Losers** | Non-dust holdings with negative 1-hour price change |
+
+---
+## Screenshots
+
+<p align="center">
+  <img src="public/screenshots/dashboard-dark.png" alt="Solana MemeWatch Dashboard (Dark Mode)" width="48%" />
+  <img src="public/screenshots/dashboard-light.png" alt="Solana MemeWatch Dashboard (Light Mode)" width="48%" />
+</p>
+<p align="center">
+  <img src="public/screenshots/risk-alerts.png" alt="Post-Buy Risk Alerts and Order Flow" width="48%" />
+  <img src="public/screenshots/last-visit.png" alt="Since Your Last Visit Snapshot Diff" width="48%" />
+</p>
 
 ---
 
