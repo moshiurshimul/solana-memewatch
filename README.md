@@ -61,14 +61,10 @@ Solana MemeWatch is built specifically as a **read-only, post-buy monitoring rad
 ---
 ## Screenshots
 
-<p align="center">
-  <img src="public/screenshots/dashboard-dark.png" alt="Solana MemeWatch Dashboard (Dark Mode)" width="48%" />
-  <img src="public/screenshots/dashboard-light.png" alt="Solana MemeWatch Dashboard (Light Mode)" width="48%" />
-</p>
-<p align="center">
-  <img src="public/screenshots/risk-alerts.png" alt="Post-Buy Risk Alerts and Order Flow" width="48%" />
-  <img src="public/screenshots/last-visit.png" alt="Since Your Last Visit Snapshot Diff" width="48%" />
-</p>
+  <img src="public/screenshots/dashboard-dark.png" alt="Solana MemeWatch Dashboard (Dark Mode)" width="100%" />
+  <img src="public/screenshots/dashboard-light.png" alt="Solana MemeWatch Dashboard (Light Mode)" width="100%" />
+  <img src="public/screenshots/risk-alerts.png" alt="Post-Buy Risk Alerts and Order Flow" width="100%" />
+  <img src="public/screenshots/last-visit.png" alt="Since Your Last Visit Snapshot Diff" width="100%" />
 
 ---
 
